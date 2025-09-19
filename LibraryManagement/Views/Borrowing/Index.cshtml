@@ -1,0 +1,44 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewData["Title"] = "Borrowed Books";
+}
+
+<h2>Borrowed Books</h2>
+
+<a asp-action="Create" class="btn btn-success mb-2">Borrow a Book</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Member</th>
+            <th>Member ID</th>
+            <th>Book</th>
+            <th>ISBN</th>
+            <th>Borrow Date</th>
+            <th>Return Date</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var br in Model)
+        {
+            <tr>
+                <td>@br.Member</td>
+                <td>@br.MemberId</td>
+                <td>@br.Book</td>
+                <td>@br.ISBN</td>
+                <td>@br.BorrowDate.ToString("yyyy-MM-dd")</td>
+                <td>@(br.ReturnDate?.ToString("yyyy-MM-dd") ?? "Not Returned")</td>
+                <td>
+                    @if (br.ReturnDate == null)
+                    {
+                        <form asp-action="Return" method="post">
+                            <input type="hidden" name="id" value="@br.Id" />
+                            <button type="submit" class="btn btn-warning btn-sm">Return</button>
+                        </form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

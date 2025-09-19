@@ -1,0 +1,28 @@
+﻿@model IEnumerable<LibraryManagement.Models.Member>
+@{
+    ViewData["Title"] = "Members";
+}
+
+<h2>Members</h2>
+
+<a asp-action="Create" class="btn btn-success mb-2">Register Member</a>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Member ID</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var m in Model)
+        {
+            <tr>
+                <td>@m.Name</td>
+                <td>@m.Email</td>
+                <td>@m.MemberId</td>
+            </tr>
+        }
+    </tbody>
+</table>

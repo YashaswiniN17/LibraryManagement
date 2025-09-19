@@ -1,0 +1,21 @@
+﻿@model LibraryManagement.Models.Borrowing
+@{
+    ViewData["Title"] = "Borrow Book";
+}
+
+<h2>Borrow Book</h2>
+
+<form asp-action="Create" method="post">
+    <div class="form-group">
+        <label>Member</label>
+        <select asp-for="MemberId" class="form-control" asp-items="@(new SelectList(ViewBag.Members, "MemberId", "Name"))"></select>
+        <span asp-validation-for="MemberId" class="text-danger"></span>
+    </div>
+    <div class="form-group">
+        <label>Book</label>
+        <select asp-for="BookId" class="form-control" asp-items="@(new SelectList(ViewBag.Books, "Id", "Title"))"></select>
+        <span asp-validation-for="BookId" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Borrow</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+</form>
